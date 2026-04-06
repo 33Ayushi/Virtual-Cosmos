@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #050816;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0d1224; }
+  ::-webkit-scrollbar-thumb { background: #1e2a4a; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #818cf8; }
+}
+
+@layer components {
+  .cosmos-panel {
+    @apply bg-[#0d1224] border border-[#1e2a4a] rounded-xl;
+  }
+  .cosmos-btn {
+    @apply bg-indigo-500 hover:bg-indigo-400 text-white font-semibold px-4 py-2 rounded-lg
+           transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .cosmos-input {
+    @apply bg-[#0a0f1f] border border-[#1e2a4a] rounded-lg px-3 py-2 text-sm text-[#e2e8f0]
+           placeholder-[#64748b] focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30
+           transition-colors;
+  }
+  .glow-ring {
+    box-shadow: 0 0 20px rgba(129, 140, 248, 0.4);
+  }
+  .chat-msg-self {
+    @apply ml-auto bg-indigo-600/30 border border-indigo-500/30;
+  }
+  .chat-msg-other {
+    @apply mr-auto bg-[#0a0f1f] border border-[#1e2a4a];
+  }
+}
+
+/* Animated starfield */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Proximity pulse ring */
+@keyframes proximityPulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Chat panel slide in */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+.chat-panel-enter { animation: slideInRight 0.3s ease-out forwards; }
+.chat-panel-exit { animation: slideOutRight 0.3s ease-in forwards; }
+
+/* Message appear */
+@keyframes msgPop {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.msg-anim { animation: msgPop 0.2s ease-out forwards; }
+
+/* Nametag float */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Connection badge pulse */
+@keyframes connPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(129, 140, 248, 0); }
+}
+.conn-pulse { animation: connPulse 2s infinite; }
+
+/* Login screen bg */
+.login-bg {
+  background: radial-gradient(ellipse at 30% 20%, rgba(129, 140, 248, 0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(244, 114, 182, 0.12) 0%, transparent 60%),
+              #050816;
+}
